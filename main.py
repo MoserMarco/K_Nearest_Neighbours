@@ -1,48 +1,19 @@
-from sklearn.decomposition import PCA
-from sklearn.neighbors import KNeighborsClassifier
 
-from KNearestNeighbours import KNearestNeighbors
-from data import load_MINIST
-from evaluate import evaluate_model
+from sklearn.model_selection import train_test_split
+from Data.MNISTDataset import MNISTDataset
+from KNearestNeighbours.KNearestNeighbours import KNearestNeighbors
+from Experiments.evaluate import evaluate_model
 
-NUMBEROFNEIGHBORS = 10
+NUMBEROFNEIGHBORS = 5
 if __name__ == '__main__':
-    X,Y = load_MINIST()
-    UsePCA = True
-    percentageTraning = 0.99
-    trainingSetSize = int(X.shape[0]*percentageTraning)
-    testSetSize = int(X.shape[0] * (1- percentageTraning))
+    fullDataset = MNISTDataset.load_from_openml()
+    subDataset = fullDataset.get_subset(0,2000)
+    X_train, X_test, Y_train, Y_test = train_test_split(
+        subDataset.X, subDataset.y, test_size=0.2, random_state=42
+    )
+    knn = KNearestNeighbors(k=NUMBEROFNEIGHBORS)
+    knn.fit(X_train, Y_train)
 
-
-    trainingSetPredictors = X[:trainingSetSize]
-    trainingSetLabels = Y[:trainingSetSize]
-
-    testSetPredictors = X[-testSetSize:]
-    testSetLabels = Y[-testSetSize:]
-    print("Size of training set: " + str(trainingSetPredictors.shape))
-    print("Size of test set:" + str(testSetPredictors.shape))
-   
-    if(UsePCA):
-        print("Using PCA")
-        n_components = 50
-        pca = PCA(n_components=n_components)
-
-
-        trainingSetPredictors_reduced = pca.fit_transform(trainingSetPredictors)
-
-
-        testSetPredictors_reduced = pca.transform(testSetPredictors)
-
-
-        print("Current training : "+ str(trainingSetPredictors_reduced.shape))
-
-        print("Current   test: " + str(testSetPredictors_reduced.shape))
-
-        model = KNearestNeighbors(trainingSetPredictors_reduced,trainingSetLabels,NUMBEROFNEIGHBORS)
-        model.fit()
-        accuracy = evaluate_model(model,testSetPredictors_reduced,testSetLabels)
-    else:
-        model = KNearestNeighbors(trainingSetPredictors,trainingSetLabels,NUMBEROFNEIGHBORS)
-        model.fit()
-        accuracy = evaluate_model(model,testSetPredictors,testSetLabels)
-    print("Accuracy: {}".format(accuracy))
+    Y_pred = knn.predict(X_test)
+    accuracy = evaluate_model(Y_pred, Y_test)
+    print(accuracy)

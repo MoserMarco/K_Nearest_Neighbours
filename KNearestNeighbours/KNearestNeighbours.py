@@ -3,13 +3,15 @@ import numpy as np
 
 class KNearestNeighbors:
 
-    def __init__(self, training_predictors, training_labels, K_neighbors):
-        self.training_predictors = training_predictors
-        self.training_labels = training_labels
-        self.K_neighbors = K_neighbors
+    def __init__(self, k=5):
+        self.K_neighbors = k
+        self.training_predictors = None
+        self.training_labels = None
 
-    def fit(self):
-        pass
+    def fit(self, training_predictors, training_labels):
+
+        self.training_predictors = np.array(training_predictors)
+        self.training_labels = np.array(training_labels)
 
     def calculateDistance(self, test_predictors):
 
