@@ -10,7 +10,7 @@ class AccuracyStrategy(BaseEvaluationStrategy):
 
   def compute(self,  y_true, y_pred):
     accuracies = []
-    print(y_true)
+
 
     for key in y_pred:
 
