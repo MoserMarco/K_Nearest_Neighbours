@@ -4,7 +4,7 @@ from Strategies.TrainingModelsStrategies.BaseTrainingModelStrategy import BaseTr
 
 
 
-class KMeansTrainingStrategy(BaseTrainingModelStrategy):
+class KNearestNeighboursTrainingStrategy(BaseTrainingModelStrategy):
     """Concrete Strategy: trains a KMeans model using the dataset predictors."""
 
     def __init__(self, n_clusters=8, random_state=42):
