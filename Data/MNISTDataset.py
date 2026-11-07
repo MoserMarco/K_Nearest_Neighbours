@@ -26,7 +26,7 @@ class MNISTDataset:
     X = np.array(mnist.data) / 255.0
     Y = np.array(mnist.target, dtype=int)
 
-    print(f"Dataset successfully loaded! Total samples: {len(X)}, Features: {X.shape[1]}")
+    #print(f"Dataset successfully loaded! Total samples: {len(X)}, Features: {X.shape[1]}")
     return cls(X, Y)
 
   def __len__(self):
