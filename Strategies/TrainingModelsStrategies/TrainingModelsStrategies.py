@@ -1,5 +1,5 @@
 
-from Models.KNearestNeighbours import KNearestNeighbors
+from ClassificationModels.ClassificationModels import KNearestNeighbors
 from Strategies.TrainingModelsStrategies.BaseTrainingModelStrategy import BaseTrainingModelStrategy
 
 

@@ -1,7 +1,7 @@
 import numpy as np
+from ClassificationModels.BaseClassificationModel import BaseClassificationModel
 
-
-class KNearestNeighbors:
+class KNearestNeighbors(BaseClassificationModel):
 
     def __init__(self, k=5):
         self.K_neighbors = k
@@ -14,7 +14,6 @@ class KNearestNeighbors:
         self.training_labels = np.array(training_labels)
 
     def calculateDistance(self, test_predictors):
-
 
         train_sq = np.sum(self.training_predictors ** 2, axis=1)
 
@@ -33,12 +32,9 @@ class KNearestNeighbors:
 
         distances = self.calculateDistance(test_predictors)
 
-
         k_indices = np.argsort(distances, axis=1)[:, :self.K_neighbors]
 
-
         k_nearest_labels = self.training_labels[k_indices]
-
 
         predictions = []
         for row in k_nearest_labels:

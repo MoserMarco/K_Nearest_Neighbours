@@ -1,38 +1,41 @@
 
-from Strategies.TrainingModelsStrategies.TrainingModelsStrategies import KNearestNeighboursTrainingStrategy
-
-from Strategies.DatasetStrategies.DatasetStrategies import MultiSplitDatasetStrategy
 from Strategies.EvaluationStrategies.EvaluationStrategies import *
+from Strategies.PlotStrategies.PlotStrategies import BarPlotStrategy
+from Experiments.Experiments import KnnDifferentK
 
-from Strategies.PredictionStrategies.PredictionStrategies import LoopPredictionStrategy
-from Strategies.PlotStrategies.PlotStrategies import LinePlotStrategy
-from Strategies.IndipendentVariablesStrategies.IndipendentVariableStrategies import LinearIndipendentVariableStrategy
 
 if __name__ == '__main__':
-    k_values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    k_values = []
+    for i in range(1,15):
+        k_values.append(i)
 
-    #dataset_strategy = SingleSplitDatasetStrategy(test_size=0.1,sample_limit=1000)
-    dataset_strategy = MultiSplitDatasetStrategy(sample_limits=[50,100,200,400,800],test_sizes=[0.2,0.2,0.2,0.2,0.2])
-    trainModels_strategy = KNearestNeighboursTrainingStrategy()
-    prediction_strategy = LoopPredictionStrategy()
-    indipendentVariable_strategy = LinearIndipendentVariableStrategy()
-    evaluation_strategies = AccuracyStrategy()
-    plot_strategy = LinePlotStrategy(
-    title="MNIST Classification: KNN Accuracy",
-    xlabel="Number of Neighbors (K)",
-    ylabel="Accuracy",
-    legend=["Training Size = 50","Training Size = 100","Training Size = 200","Training Size = 400","Training Size = 800"],
-)
+    datasets_sizes = [ 50, 100, 200, 400, 800]
+    test_sizes = [0.2, 0.2, 0.2, 0.2, 0.2]
 
-    dataset = dataset_strategy.prepare_data()
-    datasetsTraining = dataset["train"]
-    datasetsTesting = dataset["test"]
-    models = trainModels_strategy.train(dataset = datasetsTraining,  k_values = k_values)
+    legend =[]
+    for ds, ts in zip(datasets_sizes,test_sizes):
+        legend.append(f"Training Size = {int(ds * (1 - ts))}")
 
 
-    predictions = prediction_strategy.obtain_predictions(models, datasetsTesting)
-    x_values = indipendentVariable_strategy.get_x_values(x_values = k_values)
 
-    y_values = evaluation_strategies.compute(datasetsTesting,predictions)
+    Exp1 = KnnDifferentK(k_values = k_values,sample_limits = datasets_sizes, test_sizes = test_sizes )
+    Exp1.run()
 
-    plot_strategy.plot(x_values,y_values)
+    Exp2 = KnnDifferentK(k_values=k_values, sample_limits=datasets_sizes, test_sizes=test_sizes)
+    Exp2.setStrategies(
+
+        evaluation_strategies = ErrorStrategy(),
+
+        plot_strategy = BarPlotStrategy(
+            title="MNIST Classification: KNN Error",
+            xlabel="Number of Neighbors (K)",
+            ylabel="Error",
+            legend = legend
+        )
+
+
+    )
+    Exp2.run()
+
+
+

@@ -19,7 +19,7 @@ class AccuracyStrategy(BaseEvaluationStrategy):
 
 
 # 2. Test Error Strategy (Complementare dell'accuratezza: 1 - accuracy)
-class TestErrorStrategy(BaseEvaluationStrategy):
+class ErrorStrategy(BaseEvaluationStrategy):
   """Computes the test error (1 - accuracy)."""
 
   def compute(self, test_datasets, predictions):

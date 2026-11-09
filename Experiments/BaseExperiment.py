@@ -38,7 +38,7 @@ class BaseExperiment(ABC):
 
   def run(self):
 
-    print("--- [PHASE 1] Setup Strateies ---")
+    print("--- [PHASE 1] Setup Strategies ---")
 
 
     print("--- [PHASE 2] Setup Dataset(s) ---")
