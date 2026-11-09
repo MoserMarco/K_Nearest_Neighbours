@@ -6,8 +6,10 @@ class BaseIndependentVariableStrategy(ABC):
 
   independent variable values (X-axis) for experiments.
   """
+  def __init__(self, x_values):
+    self.x_values = x_values
 
   @abstractmethod
-  def get_x_values(self, x_values):
-    """Returns the sequence or collection of X-axis values."""
+  def get_x_values(self):
+
     pass

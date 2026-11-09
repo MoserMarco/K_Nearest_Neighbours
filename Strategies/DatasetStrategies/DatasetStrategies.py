@@ -15,7 +15,7 @@ class SingleSplitDatasetStrategy(BaseDatasetStrategy):
     self.sample_limit = sample_limit
 
   def prepare_data(self):
-    print("Executing Single Split Dataset Strategy...")
+
     full_dataset = MNISTDataset.load_from_openml()
 
     if self.sample_limit:
@@ -46,7 +46,7 @@ class MultiSplitDatasetStrategy(BaseDatasetStrategy):
           )
 
       def prepare_data(self):
-          print("Executing Multi Split Dataset Strategy...")
+
           full_dataset = MNISTDataset.load_from_openml()
 
           train_dict = {}

@@ -7,12 +7,13 @@ from Strategies.TrainingModelsStrategies.BaseTrainingModelStrategy import BaseTr
 class KNearestNeighboursTrainingStrategy(BaseTrainingModelStrategy):
     """Concrete Strategy: trains a KMeans model using the dataset predictors."""
 
-    def __init__(self, n_clusters=8, random_state=42):
+    def __init__(self, k_values = 3):
+        self.k_values = k_values
         pass
-    def train(self, dataset, k_values):
+    def train(self, dataset):
         models = {}
 
-        for k in k_values:
+        for k in self.k_values:
             for key_dataSet, value in dataset.items():
                 model_dataset = key_dataSet
                 model_name = f"KNN (k={k})"

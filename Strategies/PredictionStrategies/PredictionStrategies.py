@@ -11,7 +11,7 @@ class LoopPredictionStrategy(BasePredictionStrategy):
     def obtain_predictions(self, models, test_data) :
         predictions = {}
 
-        print("Starting prediction loop across models...")
+
 
 
         for dateasetkey, test_data in test_data.items():
@@ -26,5 +26,5 @@ class LoopPredictionStrategy(BasePredictionStrategy):
                 predictions[dateasetkey][modelkey] = y_pred
 
 
-        print("All model predictions obtained successfully.")
+
         return predictions

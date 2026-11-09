@@ -6,7 +6,7 @@ class AccuracyStrategy(BaseEvaluationStrategy):
   """Computes classification accuracy."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing Accuracy...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []
@@ -23,7 +23,7 @@ class TestErrorStrategy(BaseEvaluationStrategy):
   """Computes the test error (1 - accuracy)."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing Test Error...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []
@@ -41,7 +41,7 @@ class CorrectCountStrategy(BaseEvaluationStrategy):
   """Computes the absolute number of correct predictions."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing Number of Correct Predictions...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []
@@ -59,7 +59,7 @@ class IncorrectCountStrategy(BaseEvaluationStrategy):
   """Computes the absolute number of incorrect predictions."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing Number of Incorrect Predictions...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []
@@ -76,7 +76,7 @@ class PrecisionStrategy(BaseEvaluationStrategy):
   """Computes classification precision."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing Precision...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []
@@ -94,7 +94,7 @@ class RecallStrategy(BaseEvaluationStrategy):
   """Computes classification recall."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing Recall...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []
@@ -111,7 +111,7 @@ class F1ScoreStrategy(BaseEvaluationStrategy):
   """Computes classification F1-Score."""
 
   def compute(self, test_datasets, predictions):
-    print("Computing F1-Score...")
+
     results = {}
     for dataset_key, test_data in test_datasets.items():
       results[dataset_key] = []

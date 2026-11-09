@@ -9,6 +9,6 @@ class LinearIndipendentVariableStrategy(BaseIndependentVariableStrategy):
 
 
 
-  def get_x_values(self, x_values):
+  def get_x_values(self):
     """Returns the stored list of X values."""
-    return x_values
+    return self.x_values

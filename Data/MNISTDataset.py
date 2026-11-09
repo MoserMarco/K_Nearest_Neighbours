@@ -17,7 +17,7 @@ class MNISTDataset:
 
   @classmethod
   def load_from_openml(cls):
-    print("Loading MNIST-784 dataset from OpenML...")
+
     mnist = fetch_openml(
         "mnist_784", version=1, parser="liac-arff", as_frame=False
     )
@@ -26,7 +26,6 @@ class MNISTDataset:
     X = np.array(mnist.data) / 255.0
     Y = np.array(mnist.target, dtype=int)
 
-    #print(f"Dataset successfully loaded! Total samples: {len(X)}, Features: {X.shape[1]}")
     return cls(X, Y)
 
   def __len__(self):
