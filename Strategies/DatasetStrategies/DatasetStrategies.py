@@ -19,7 +19,7 @@ class SingleSplitDatasetStrategy(BaseDatasetStrategy):
     full_dataset = MNISTDataset.load_from_openml()
 
     if self.sample_limit:
-      full_dataset = full_dataset.get_subset(0,self.sample_limit)
+      full_dataset = full_dataset.get_subset(self.sample_limit)
 
     X_train, X_test, y_train, y_test = train_test_split(
         full_dataset.X, full_dataset.y, test_size=self.test_size, random_state=42
@@ -56,7 +56,7 @@ class MultiSplitDatasetStrategy(BaseDatasetStrategy):
           for limit in self.sample_limits:
 
               if limit:
-                  subset = full_dataset.get_subset(0, limit)
+                  subset = full_dataset.get_subset( limit)
                   label_limit = f"size_{limit}"
               else:
                   subset = full_dataset

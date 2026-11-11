@@ -42,8 +42,19 @@ class MNISTDataset:
         image_vector=self.X[idx], true_label=self.y[idx], index=idx
     )
 
-  def get_subset(self,firstElement, size):
-    """Returns a new MNISTDataset sliced to the specified size."""
-    if firstElement + size > len(self.X):
-      size = len(self.X) - firstElement
-    return MNISTDataset(self.X[firstElement:firstElement + size], self.y[firstElement:firstElement+size])
+
+  def get_subset(self, size, random_state=None):
+    """Returns a new MNISTDataset sliced to a random sample of the specified size."""
+
+    total_size = len(self.X)
+    if size > total_size:
+      size = total_size
+
+
+    rng = np.random.default_rng(random_state)
+
+
+    random_indices = rng.choice(total_size, size=size, replace=False)
+
+
+    return MNISTDataset(self.X[random_indices], self.y[random_indices])
