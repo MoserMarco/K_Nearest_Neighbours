@@ -1,5 +1,7 @@
 import numpy as np
 from ClassificationModels.BaseClassificationModel import BaseClassificationModel
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
 
 class KNearestNeighbors(BaseClassificationModel):
 
@@ -42,3 +44,82 @@ class KNearestNeighbors(BaseClassificationModel):
             predictions.append(most_common)
 
         return np.array(predictions)
+
+class MultinomialLogisticRegression(BaseClassificationModel):
+    """
+    Concrete implementation of a Multinomial Logistic Regression classifier
+    following the BaseClassificationModel interface.
+    """
+
+    def __init__(self, **kwargs):
+        """
+        Initializes the Multinomial Logistic Regression model.
+        Accepts standard scikit-learn LogisticRegression hyperparameters via **kwargs,
+        setting sensible defaults for multi-class classification (like MNIST).
+        """
+        super().__init__()
+
+        # Set default parameters for multinomial classification and a suitable solver
+        # Any custom parameters passed via kwargs will override these defaults.
+        default_params = {
+
+            "solver": "lbfgs",
+            "max_iter": 1000,  # Increased to ensure convergence on complex datasets like MNIST
+            "random_state": 42
+        }
+        default_params.update(kwargs)
+
+        self.model = LogisticRegression(**default_params)
+
+    def fit(self, training_predictors, training_labels):
+        """
+        Trains the multinomial logistic regression model using the provided predictors and labels.
+        """
+        self.model.fit(training_predictors, training_labels)
+
+
+    def predict(self, test_predictors):
+        """
+        Performs predictions on test data returning the estimated labels.
+        """
+        return self.model.predict(test_predictors)
+
+class SupportVectorMachineClassifier(BaseClassificationModel):
+    """
+    Concrete implementation of a Support Vector Machine (SVM) classifier
+    following the BaseClassificationModel interface.
+    """
+
+    def __init__(self, **kwargs):
+        """
+        Initializes the SVM classifier model.
+        Accepts standard scikit-learn SVC hyperparameters via **kwargs,
+        setting sensible defaults for multi-class and general classification tasks.
+        """
+        super().__init__()
+
+        # Set default parameters for the SVM classifier (e.g., RBF kernel, C=1.0)
+        # Any custom parameters passed via kwargs will override these defaults.
+        default_params = {
+            "kernel": "rbf",  # 'linear', 'poly', 'rbf', 'sigmoid', etc.
+            "C": 1.0,  # Regularization parameter
+            "gamma": "scale",  # Kernel coefficient for 'rbf', 'poly' and 'sigmoid'
+            "random_state": 42
+        }
+        default_params.update(kwargs)
+
+        self.model = SVC(**default_params)
+
+    def fit(self, training_predictors, training_labels):
+        """
+        Trains the SVM classifier model using the provided predictors and labels.
+        """
+        self.model.fit(training_predictors, training_labels)
+        return self
+
+    def predict(self, test_predictors):
+        """
+        Performs predictions on test data returning the estimated labels.
+        """
+        return self.model.predict(test_predictors)
+
