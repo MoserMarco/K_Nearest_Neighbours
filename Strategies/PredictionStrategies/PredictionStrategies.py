@@ -13,17 +13,16 @@ class LoopPredictionStrategy(BasePredictionStrategy):
 
 
 
+        for (dataset_name, model_name), model_instance in models.items() :
 
-        for dateasetkey, test_data in test_data.items():
-            model_dic = models[dateasetkey]
+            predictions_key = (dataset_name, model_name)
+            test_predictors = test_data[dataset_name]["predictors"]
 
-            test_predictors = test_data["predictors"]
-            if dateasetkey not in predictions:
-              predictions[dateasetkey] = {}
-            for modelkey, model in model_dic.items():
+            if predictions_key not in predictions :
+                predictions[predictions_key] = {}
+            y_pred = model_instance.predict(test_predictors)
+            predictions[predictions_key] = y_pred
 
-                y_pred = model.predict(test_predictors)
-                predictions[dateasetkey][modelkey] = y_pred
 
 
 

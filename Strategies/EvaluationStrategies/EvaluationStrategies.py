@@ -1,123 +1,36 @@
 from Strategies.EvaluationStrategies.BaseEvaluationStrategy import BaseEvaluationStrategy
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-# 1. Accuracy Strategy (La tua originale)
+# 1. Accuracy Strategy
 class AccuracyStrategy(BaseEvaluationStrategy):
   """Computes classification accuracy."""
 
   def compute(self, test_datasets, predictions):
-
     results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
-        acc = accuracy_score(y_true, y_pred)
-        results[dataset_key].append(acc)
+
+
+    for (dataset_key, model_name), y_pred in predictions.items():
+      y_true = test_datasets[dataset_key]["targets"]
+      acc = accuracy_score(y_true, y_pred)
+      results[(dataset_key, model_name)] = acc
+
+
     return results
 
 
-# 2. Test Error Strategy (Complementare dell'accuratezza: 1 - accuracy)
+# 2. Test Error Strategy
 class ErrorStrategy(BaseEvaluationStrategy):
   """Computes the test error (1 - accuracy)."""
 
-  def compute(self, test_datasets, predictions):
 
-    results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
-        acc = accuracy_score(y_true, y_pred)
-        error = 1.0 - acc
-        results[dataset_key].append(error)
-    return results
-
-
-# 3. Correct Predictions Count Strategy
-class CorrectCountStrategy(BaseEvaluationStrategy):
-  """Computes the absolute number of correct predictions."""
 
   def compute(self, test_datasets, predictions):
-
     results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
 
-        correct = sum(y_true == y_pred)
-        results[dataset_key].append(int(correct))
+    for (dataset_key, model_name), y_pred in predictions.items():
+      y_true = test_datasets[dataset_key]["targets"]
+      error = 1.0 - accuracy_score(y_true, y_pred)
+      results[(dataset_key, model_name)] = error
+
     return results
 
-
-# 4. Incorrect Predictions Count Strategy
-class IncorrectCountStrategy(BaseEvaluationStrategy):
-  """Computes the absolute number of incorrect predictions."""
-
-  def compute(self, test_datasets, predictions):
-
-    results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
-        incorrect = sum(y_true != y_pred)
-        results[dataset_key].append(int(incorrect))
-    return results
-
-
-# 5. Precision Strategy
-class PrecisionStrategy(BaseEvaluationStrategy):
-  """Computes classification precision."""
-
-  def compute(self, test_datasets, predictions):
-
-    results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
-
-        prec = precision_score(y_true, y_pred, average="macro", zero_division=0)
-        results[dataset_key].append(prec)
-    return results
-
-
-# 6. Recall Strategy
-class RecallStrategy(BaseEvaluationStrategy):
-  """Computes classification recall."""
-
-  def compute(self, test_datasets, predictions):
-
-    results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
-        rec = recall_score(y_true, y_pred, average="macro", zero_division=0)
-        results[dataset_key].append(rec)
-    return results
-
-
-# 7. F1-Score Strategy
-class F1ScoreStrategy(BaseEvaluationStrategy):
-  """Computes classification F1-Score."""
-
-  def compute(self, test_datasets, predictions):
-
-    results = {}
-    for dataset_key, test_data in test_datasets.items():
-      results[dataset_key] = []
-      y_true = test_data["targets"]
-      model_preds = predictions.get(dataset_key, {})
-      for model_name, y_pred in model_preds.items():
-        f1 = f1_score(y_true, y_pred, average="macro", zero_division=0)
-        results[dataset_key].append(f1)
-    return results
