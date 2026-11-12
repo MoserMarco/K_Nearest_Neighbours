@@ -28,10 +28,12 @@ class BasePlotStrategy(ABC):
       y_dict: dict,
 
   ):
+
     """Template Method: manages the standard plotting lifecycle and layout."""
     plt.figure(figsize=(9, 5))
 
     # 1. Delegate the specific chart drawing (lines, bars, etc.) to the subclass
+
     self._render_charts( x_data, y_dict)
 
     # 2. Apply shared common layout configurations (never repeated!)
@@ -44,6 +46,33 @@ class BasePlotStrategy(ABC):
 
     plt.tight_layout()
     plt.show()
+
+  def transform_dict_for_plotting(self, y_dict: dict, x_axis="parameter"):
+    """
+    Converts a dictionary with tuple keys (dataset, model_name) into the
+    nested format expected by the plotting strategy, allowing axis inversion.
+
+    Args:
+        models_dict: Dictionary with keys like (dataset_name, "KNN (K=5)")
+        x_axis: "parameter" (default) -> X-axis = parameter value (e.g., k or C), Lines = Dataset
+                "dataset"             -> X-axis = Dataset, Lines = Parameter values
+    """
+    transformed = {}
+
+
+    for (dataset_name, model_name), results in y_dict.items():
+
+      #primary_key = dataset_name if x_axis == "parameter" else model_name
+      primary_key = model_name
+
+      if primary_key not in transformed:
+        transformed[primary_key] = []
+
+
+      transformed[primary_key].append(results)
+
+
+    return transformed
 
   @abstractmethod
   def _render_charts(self, plt,  x_data, y_dict):

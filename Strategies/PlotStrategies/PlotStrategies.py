@@ -6,7 +6,9 @@ import numpy as np
 class LinePlotStrategy(BasePlotStrategy):
   """Concrete Strategy: renders line charts."""
 
-  def _render_charts(self, x_data, y_dict):
+  def _render_charts(self, x_data, y_dict,x_axis="parameter" ):
+      y_dict = super().transform_dict_for_plotting(y_dict = y_dict,x_axis = x_axis)
+
       for i, (label_key, y_values) in enumerate(y_dict.items()):
 
           current_label = (
@@ -34,6 +36,7 @@ class BarPlotStrategy(BasePlotStrategy):
 
 
     def _render_charts(self, x_data, y_dict):
+        y_dict = super().transform_dict_for_plotting(models_dict = y_dict)
         x = np.arange(len(x_data))
         num_series = len(y_dict)
 
