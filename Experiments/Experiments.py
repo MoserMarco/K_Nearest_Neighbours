@@ -12,11 +12,11 @@ from Strategies.SaveStrategies.SaveStartegies import CSVSaverStrategy
 
 class KNNDifferentK(BaseExperiment):
 
-    def __init__(self, experimetName = "KNNDifferentK.csv", k_values = [1,3,5,7,9], sample_limits = [50,100,200,400,800], test_sizes = [0.2,0.2,0.2,0.2,0.2]):
+    def __init__(self, experimetName = "KNNDifferentK.csv",numberOfExperiments = 10, k_values = [1,3,5,7,9], sample_limits = [50,100,200,400,800], test_sizes = [0.2,0.2,0.2,0.2,0.2]):
         self.k_values = k_values
         self.sample_limits = sample_limits
         self.test_sizes = test_sizes
-        super().__init__(experimetName)
+        super().__init__(experimetName,numberOfExperiments)
 
 
 

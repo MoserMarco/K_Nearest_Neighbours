@@ -1,7 +1,7 @@
-import os
+
 import pandas as pd
 from Strategies.SaveStrategies.BaseSaveStrategy import BaseSaverStrategy
-
+from pathlib import Path
 
 class CSVSaverStrategy(BaseSaverStrategy):
     """
@@ -21,12 +21,16 @@ class CSVSaverStrategy(BaseSaverStrategy):
         df = ser.unstack(level=1)
         df.index.name = "Dataset"
 
-        # 2. Check if the file already exists on disk
-        file_exists = os.path.exists(self.filename)
+        # 2. Ensure parent directories exist (creates them if missing)
+        file_path = Path(self.filename)
+        file_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # 3. Save handling append mode (mode='a') or creating a new file (mode='w')
+        # 3. Check if the file already exists on disk
+        file_exists = file_path.exists()
+
+        # 4. Save handling append mode (mode='a') or creating a new file (mode='w')
         df.to_csv(
-            self.filename,
+            file_path,
             mode='a' if file_exists else 'w',
             header=not file_exists,
             index=True
