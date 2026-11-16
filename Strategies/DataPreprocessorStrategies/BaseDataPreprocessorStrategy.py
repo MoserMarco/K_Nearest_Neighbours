@@ -1,10 +1,10 @@
 from abc import ABC, abstractmethod
 
 
-class BaseDatasetStrategy(ABC):
+class BaseDataPreprocessorStrategy(ABC):
   """Abstract Strategy interface for Phase 1: Dataset loading and preparation."""
 
   @abstractmethod
-  def prepare_data(self):
+  def prepocess_data(self, full_dataset):
     """Returns training and testing data structures."""
     pass

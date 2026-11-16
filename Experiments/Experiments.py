@@ -1,10 +1,14 @@
 from Experiments.BaseExperiment import BaseExperiment
 
+
+from Strategies.DatasetLoaderStrategies.DatasetLoaderStrategies import *
+from Strategies.DataPreprocessorStrategies.DataPreprocessorStrategies import *
 from Strategies.TrainingModelsStrategies.TrainingModelsStrategies import *
-from Strategies.DatasetStrategies.DatasetStrategies import MultiSplitDatasetStrategy
+
 from Strategies.EvaluationStrategies.EvaluationStrategies import *
 from Strategies.PredictionStrategies.PredictionStrategies import LoopPredictionStrategy
 from Strategies.SaveStrategies.SaveStartegies import CSVSaverStrategy
+
 
 class KNNDifferentK(BaseExperiment):
 
@@ -17,7 +21,8 @@ class KNNDifferentK(BaseExperiment):
 
 
     def setStrategies(self,
-                      dataset_strategy=None,
+                      datsetLoader_strategy=None,
+                      datsetPreprocessor_strategy=None,
                       trainModels_strategy=None,
                       prediction_strategy=None,
                       evaluation_strategies=None,
@@ -25,14 +30,20 @@ class KNNDifferentK(BaseExperiment):
 
 
         #DEFAULT Config
-        defaultConfigForDataset_strategy = self.dataset_strategy is None and dataset_strategy is None
+        #defaultConfigForDataset_strategy = self.dataset_strategy is None and dataset_strategy is None
+        defaultConfigForDatsetLoader_strategy = self.datsetLoader_strategy is None and datsetLoader_strategy is None
+        defaultConfigForDatsetPreprocessor_strategy = self.datsetPreprocessor_strategy is None and datsetPreprocessor_strategy is None
+
         defaultConfigTrainModels_strategy = self.trainModels_strategy is None and trainModels_strategy is None
         defaultConfigForPrediction_strategy = self.prediction_strategy is None and prediction_strategy is None
         defaultConfigForEvaluation_strategies = self.evaluation_strategies is None and evaluation_strategies is None
         defaultConfigForSave_startegy = self.save_startegy is None and save_startegy is None
 
-        if defaultConfigForDataset_strategy:
-            self.dataset_strategy = MultiSplitDatasetStrategy(sample_limits=self.sample_limits, test_sizes=self.test_sizes)
+        if defaultConfigForDatsetLoader_strategy:
+            self.datsetLoader_strategy = MNISTDatasetLoader()
+        if defaultConfigForDatsetPreprocessor_strategy:
+            self.datsetPreprocessor_strategy = MultiSplitPreprocessorStrategy(sample_limits=self.sample_limits,
+                                                              test_sizes=self.test_sizes)
         if defaultConfigTrainModels_strategy:
             self.trainModels_strategy = KNearestNeighboursTrainingStrategy(k_values=self.k_values)
         if defaultConfigForPrediction_strategy:
@@ -45,9 +56,15 @@ class KNNDifferentK(BaseExperiment):
         #END DEFAULT Config
 
 
-
+        """
         if dataset_strategy is not None:
             self.dataset_strategy = dataset_strategy
+            """
+        if datsetLoader_strategy is not None:
+            self.datsetLoader_strategy = datsetLoader_strategy
+        if datsetPreprocessor_strategy is not None:
+            self.datsetPreprocessor_strategy = datsetPreprocessor_strategy
+
         if trainModels_strategy is not None:
             self.trainModels_strategy = trainModels_strategy
         if prediction_strategy is not None:

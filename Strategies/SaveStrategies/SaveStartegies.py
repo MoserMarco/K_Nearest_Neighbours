@@ -32,4 +32,3 @@ class CSVSaverStrategy(BaseSaverStrategy):
             index=True
         )
 
-        action = "updated in append mode" if file_exists else "created from scratch"
