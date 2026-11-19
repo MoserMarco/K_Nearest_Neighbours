@@ -42,7 +42,7 @@ class BaseExperiment(ABC):
 
     def run(self):
         print("=" * 65)
-        print(f"PIPELINE START: {self.experimentName} (Total Experiments: {self.numberOfExperiements})")
+        print(f"PIPELINE START: {self.experimentName.split('/')[-1].split('.')[0]} (Total Experiments: {self.numberOfExperiements})")
         print("=" * 65)
         print("[SETUP 1/2] Cleaning previous results file...")
 
