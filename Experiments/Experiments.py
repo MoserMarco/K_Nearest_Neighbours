@@ -12,7 +12,7 @@ from Strategies.SaveStrategies.SaveStartegies import CSVSaverStrategy
 
 class KNNDifferentK(BaseExperiment):
 
-    def __init__(self, experimetName = "KNNDifferentK.csv",numberOfExperiments = 10, k_values = [1,3,5,7,9], sample_limits = [50,100,200,400,800], test_sizes = [0.2,0.2,0.2,0.2,0.2]):
+    def __init__(self, experimetName = "KNNDifferentK.csv",numberOfExperiments = 1000, k_values = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], sample_limits = [50,100,200,400,800], test_sizes = [0.2,0.2,0.2,0.2,0.2]):
         self.k_values = k_values
         self.sample_limits = sample_limits
         self.test_sizes = test_sizes
@@ -30,7 +30,6 @@ class KNNDifferentK(BaseExperiment):
 
 
         #DEFAULT Config
-        #defaultConfigForDataset_strategy = self.dataset_strategy is None and dataset_strategy is None
         defaultConfigForDatsetLoader_strategy = self.datsetLoader_strategy is None and datsetLoader_strategy is None
         defaultConfigForDatsetPreprocessor_strategy = self.datsetPreprocessor_strategy is None and datsetPreprocessor_strategy is None
 
@@ -56,10 +55,7 @@ class KNNDifferentK(BaseExperiment):
         #END DEFAULT Config
 
 
-        """
-        if dataset_strategy is not None:
-            self.dataset_strategy = dataset_strategy
-            """
+
         if datsetLoader_strategy is not None:
             self.datsetLoader_strategy = datsetLoader_strategy
         if datsetPreprocessor_strategy is not None:

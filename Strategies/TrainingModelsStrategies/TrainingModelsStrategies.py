@@ -49,7 +49,7 @@ class MultinomialLogisticRegressionTrainingStrategy(BaseTrainingModelStrategy):
         for c in self.c_values:
             for key_dataset, value in dataset.items():
 
-                model_name = f"LR (C={c})"
+                model_name = f"MLR (C={c})"
                 dict_key = (key_dataset, model_name)
 
 

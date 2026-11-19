@@ -1,5 +1,7 @@
 from sklearn.model_selection import train_test_split
 from Strategies.DataPreprocessorStrategies.BaseDataPreprocessorStrategy import BaseDataPreprocessorStrategy
+import random
+
 
 class SingleSplitPreprocessorStrategy(BaseDataPreprocessorStrategy):
     """
@@ -84,30 +86,31 @@ class MultiSplitPreprocessorStrategy(BaseDataPreprocessorStrategy):
         for dataset_name, data in datasets.items():
             X_full = data["predictors"]
             y_full = data["targets"]
+            total_samples = len(X_full)
 
-            for limit in self.sample_limits:
-                # Handle subset extraction based on current sample limit
-                if limit:
-                    X_sub = X_full[:limit]
-                    y_sub = y_full[:limit]
-                    label_limit = f"size_{limit}"
-                else:
-                    X_sub = X_full
-                    y_sub = y_full
-                    label_limit = "size_full"
+            for limit, test_size in zip(self.sample_limits, self.test_sizes):
 
-                for test_size in self.test_sizes:
-                    key_name = f"{dataset_name}_{label_limit}_test_{test_size}"
+                current_limit = limit if limit and limit < total_samples else total_samples
+                indices = list(range(total_samples))
+                sampled_indices = random.sample(indices, current_limit)
 
-                    # Perform train/test split for each combination
-                    X_train, X_test, y_train, y_test = train_test_split(
+                X_sub = X_full[sampled_indices]
+                y_sub = y_full[sampled_indices]
+
+
+                label_limit = f"size_{current_limit}" if limit else "size_full"
+                config_name = f"{dataset_name}_{label_limit}_test_{test_size}"
+
+
+
+                X_train, X_test, y_train, y_test = train_test_split(
                         X_sub, y_sub,
                         test_size=test_size,
-                        random_state=42
-                    )
 
-                    train_dict[key_name] = {"predictors": X_train, "targets": y_train}
-                    test_dict[key_name] = {"predictors": X_test, "targets": y_test}
+                )
+
+                train_dict[config_name] = {"predictors": X_train, "targets": y_train}
+                test_dict[config_name] = {"predictors": X_test, "targets": y_test}
 
         return {
             "train": train_dict,
