@@ -14,34 +14,27 @@ class SingleSplitPreprocessorStrategy(BaseDataPreprocessorStrategy):
         self.sample_limit = sample_limit
 
     def prepocess_data(self, datasets: dict) -> dict:
-        """
-        Processes each dataset in the dictionary by applying an optional sample limit
-        and performing a single train/test split.
 
-        Args:
-            datasets (dict): Dictionary formatted as {"dataset_name": {"predictors": X, "targets": y}}.
-
-        Returns:
-            dict: Flat structured dictionary containing train and test predictors/targets
-                  keyed by '{dataset_name}_size_{limit}_test_{test_size}'.
-        """
         train_dict = {}
         test_dict = {}
 
         for dataset_name, data in datasets.items():
-            X = data["predictors"]
-            y = data["targets"]
+            X_full = data["predictors"]
+            y_full = data["targets"]
+            total_samples = len(X_full)
 
-            # Apply sample limit if provided
-            if self.sample_limit:
-                X = X[:self.sample_limit]
-                y = y[:self.sample_limit]
+            if self.sample_limit and self.sample_limit < total_samples:
+                sampled_indices = random.sample(range(total_samples), self.sample_limit)
+                X = X_full[sampled_indices]
+                y = y_full[sampled_indices]
+            else:
+                X = X_full
+                y = y_full
 
-            # Perform train/test split
             X_train, X_test, y_train, y_test = train_test_split(
-                X, y,
+                X,
+                y,
                 test_size=self.test_size,
-                random_state=42
             )
 
             key_name = f"{dataset_name}_size_{self.sample_limit or 'full'}_test_{self.test_size}"
@@ -90,7 +83,7 @@ class MultiSplitPreprocessorStrategy(BaseDataPreprocessorStrategy):
 
             for limit, test_size in zip(self.sample_limits, self.test_sizes):
 
-                current_limit = limit if limit and limit < total_samples else total_samples
+                current_limit = int(limit*(1-test_size)) if limit and limit < total_samples else total_samples
                 indices = list(range(total_samples))
                 sampled_indices = random.sample(indices, current_limit)
 
@@ -98,8 +91,9 @@ class MultiSplitPreprocessorStrategy(BaseDataPreprocessorStrategy):
                 y_sub = y_full[sampled_indices]
 
 
-                label_limit = f"size_{current_limit}" if limit else "size_full"
-                config_name = f"{dataset_name}_{label_limit}_test_{test_size}"
+                label_limit = f"train_{current_limit}" if limit else "size_full"
+                label_test = f"test_{limit - current_limit}" if limit else f"test_{test_size}"
+                config_name = f"{dataset_name}_{label_limit}_{label_test}"
 
 
 
