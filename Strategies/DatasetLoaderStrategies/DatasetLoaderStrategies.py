@@ -9,7 +9,6 @@ class MNISTDatasetLoader(BaseDatasetLoaderStrategy):
             "mnist_784", version=1, parser="liac-arff", as_frame=False
         )
 
-        # Normalize pixels by dividing by 255.0 to optimize KNN performance
         X = np.array(mnist.data) / 255.0
         y = np.array(mnist.target, dtype=int)
 
@@ -39,16 +38,15 @@ class NoisyMNISTDatasetLoader(BaseDatasetLoaderStrategy):
             "mnist_784", version=1, parser="liac-arff", as_frame=False
         )
 
-        # Normalizzazione dei pixel come nello script originale
+
         X = np.array(mnist.data, dtype=np.float64) / 255.0
         y = np.array(mnist.target, dtype=int)
 
-        # 1. Rumore gaussiano sui pixel (clippato in [0.0, 1.0] per restare nel range valido)
         if self.feature_noise_std > 0:
             X = X + rng.normal(loc=0.0, scale=self.feature_noise_std, size=X.shape)
             X = np.clip(X, 0.0, 1.0)
 
-        # 2. Label noise: una frazione delle etichette viene sostituita con un'altra classe
+
         if self.label_noise_rate > 0:
             n_samples = len(y)
             n_noisy = int(self.label_noise_rate * n_samples)

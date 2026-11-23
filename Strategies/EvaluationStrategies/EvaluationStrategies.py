@@ -1,7 +1,7 @@
 from Strategies.EvaluationStrategies.BaseEvaluationStrategy import BaseEvaluationStrategy
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-# 1. Accuracy Strategy
+
 class AccuracyStrategy(BaseEvaluationStrategy):
   """Computes classification accuracy."""
 
@@ -18,7 +18,7 @@ class AccuracyStrategy(BaseEvaluationStrategy):
     return results
 
 
-# 2. Test Error Strategy
+
 class ErrorStrategy(BaseEvaluationStrategy):
   """Computes the test error (1 - accuracy)."""
 
