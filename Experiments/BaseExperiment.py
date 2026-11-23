@@ -9,17 +9,21 @@ class BaseExperiment(ABC):
     """
 
     def __init__(self, experimentName, numberOfExperiments):
-        # self.dataset_strategy = None
-        self.datsetLoader_strategy = None
-        self.datsetPreprocessor_strategy = None
 
+        self.datasetLoader_strategy = None
+        self.datasetPreprocessor_strategy = None
         self.trainModels_strategy = None
         self.prediction_strategy = None
         self.evaluation_strategies = None
-        self.save_startegy = None
+        self.save_strategy = None
 
-        self.experimentName = f"Results/RawResults/{experimentName}"
-        self.numberOfExperiements = numberOfExperiments
+
+        self.setExperimentName(experimentName)
+        self.numberOfExperiments = numberOfExperiments
+
+
+
+
 
         # State management
         self.datasetsTraining = {}
@@ -32,17 +36,25 @@ class BaseExperiment(ABC):
 
     @abstractmethod
     def setStrategies(self,
-                      datsetLoader_strategy=None,
-                      datsetPreprocessor_strategy=None,
+                      datasetLoader_strategy=None,
+                      datasetPreprocessor_strategy=None,
                       trainModels_strategy=None,
                       prediction_strategy=None,
                       evaluation_strategies=None,
-                      save_startegy=None):
+                      save_strategy=None):
         pass
+
+    def setExperimentName(self, experimentName):
+        project_root = Path(__file__).resolve().parents[1]
+        self.experimentName = str(project_root / "Results" / "RawResults" / experimentName)
+
+    def setNumberOfExperiments(self, numberOfExperiments):
+        self.numberOfExperiments = numberOfExperiments
+
 
     def run(self):
         print("=" * 65)
-        print(f"PIPELINE START: {self.experimentName.split('/')[-1].split('.')[0]} (Total Experiments: {self.numberOfExperiements})")
+        print(f"PIPELINE START: {self.experimentName.split('/')[-1]} (Total Experiments: {self.numberOfExperiments})")
         print("=" * 65)
         print("[SETUP 1/2] Cleaning previous results file...")
 
@@ -50,16 +62,16 @@ class BaseExperiment(ABC):
             Path(self.experimentName).unlink()
 
         print("[SETUP 2/2] Loading dataset(s)...")
-        fullDatasets = self.datsetLoader_strategy.load_data()
+        fullDatasets = self.datasetLoader_strategy.load_data()
 
-        for i in range(self.numberOfExperiements):
-            exp_tag = f"[Exp {i + 1}/{self.numberOfExperiements}]"
+        for i in range(self.numberOfExperiments):
+            exp_tag = f"[Exp {i + 1}/{self.numberOfExperiments}]"
             print("\n" + "-" * 65)
-            print(f"STARTING EXPERIMENT {i + 1} OF {self.numberOfExperiements}")
+            print(f"STARTING EXPERIMENT {i + 1} OF {self.numberOfExperiments}")
             print("-" * 65)
 
             print(f"{exp_tag} [Phase 1/5] Preprocessing dataset(s)...")
-            dataset = self.datsetPreprocessor_strategy.prepocess_data(datasets=fullDatasets)
+            dataset = self.datasetPreprocessor_strategy.prepocess_data(datasets=fullDatasets)
             self.datasetsTraining = dataset["train"]
             self.datasetsTesting = dataset["test"]
 
@@ -73,7 +85,7 @@ class BaseExperiment(ABC):
             self.metrics_values = self.evaluation_strategies.compute(self.datasetsTesting, self.predictions)
 
             print(f"{exp_tag} [Phase 5/5] Saving results...")
-            self.save_startegy.save(self.metrics_values)
+            self.save_strategy.save(self.metrics_values, self.experimentName)
 
         print("\n" + "=" * 65)
         print("ALL EXPERIMENTS COMPLETED SUCCESSFULLY!")

@@ -6,7 +6,7 @@ class BasePredictionStrategy(ABC):
 
 
     @abstractmethod
-    def obtain_predictions(self, models , train_data, test_data) :
+    def obtain_predictions(self, models , test_data) :
         """Trains each model in the dictionary and returns a dictionary of predictions."""
         pass
 
