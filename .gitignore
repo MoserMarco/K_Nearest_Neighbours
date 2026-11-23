@@ -3,3 +3,5 @@
 /.venv/
 /__pycache__/
 /Results/
+__pycache__/
+*.py[cod]
