@@ -1,4 +1,4 @@
-from Strategies.DatasetLoaderStrategies.BaseDatasetLoaderStrategy import BaseDatasetLoaderStrategy
+from Experiments.Strategies.DatasetLoaderStrategies.BaseDatasetLoaderStrategy import BaseDatasetLoaderStrategy
 import numpy as np
 from sklearn.datasets import fetch_openml
 

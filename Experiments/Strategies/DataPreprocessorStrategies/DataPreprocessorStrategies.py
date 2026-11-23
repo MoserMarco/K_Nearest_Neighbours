@@ -1,5 +1,5 @@
 from sklearn.model_selection import train_test_split
-from Strategies.DataPreprocessorStrategies.BaseDataPreprocessorStrategy import BaseDataPreprocessorStrategy
+from Experiments.Strategies.DataPreprocessorStrategies.BaseDataPreprocessorStrategy import BaseDataPreprocessorStrategy
 import random
 
 

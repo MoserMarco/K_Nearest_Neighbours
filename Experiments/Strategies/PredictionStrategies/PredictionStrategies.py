@@ -1,4 +1,4 @@
-from Strategies.PredictionStrategies.BasePredictionStrategies import BasePredictionStrategy
+from Experiments.Strategies.PredictionStrategies.BasePredictionStrategies import BasePredictionStrategy
 
 
 class LoopPredictionStrategy(BasePredictionStrategy):

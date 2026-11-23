@@ -1,6 +1,6 @@
 
 import pandas as pd
-from Strategies.SaveStrategies.BaseSaveStrategy import BaseSaverStrategy
+from Experiments.Strategies.SaveStrategies.BaseSaveStrategy import BaseSaverStrategy
 from pathlib import Path
 
 class CSVSaverStrategy(BaseSaverStrategy):

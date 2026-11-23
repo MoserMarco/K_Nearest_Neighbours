@@ -1,5 +1,5 @@
-from Strategies.EvaluationStrategies.BaseEvaluationStrategy import BaseEvaluationStrategy
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+from Experiments.Strategies.EvaluationStrategies.BaseEvaluationStrategy import BaseEvaluationStrategy
+from sklearn.metrics import accuracy_score
 
 
 class AccuracyStrategy(BaseEvaluationStrategy):

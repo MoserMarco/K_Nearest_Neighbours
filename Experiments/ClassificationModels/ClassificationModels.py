@@ -1,5 +1,5 @@
 import numpy as np
-from ClassificationModels.BaseClassificationModel import BaseClassificationModel
+from Experiments.ClassificationModels.BaseClassificationModel import BaseClassificationModel
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
 

@@ -1,7 +1,7 @@
 
-from ClassificationModels.ClassificationModels import KNearestNeighbors, MultinomialLogisticRegression, \
+from Experiments.ClassificationModels.ClassificationModels import KNearestNeighbors, MultinomialLogisticRegression, \
     SupportVectorMachineClassifier
-from Strategies.TrainingModelsStrategies.BaseTrainingModelStrategy import BaseTrainingModelStrategy
+from Experiments.Strategies.TrainingModelsStrategies.BaseTrainingModelStrategy import BaseTrainingModelStrategy
 
 
 

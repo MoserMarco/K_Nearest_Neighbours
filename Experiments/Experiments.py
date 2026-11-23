@@ -1,12 +1,12 @@
 from Experiments.BaseExperiment import BaseExperiment
 
-from Strategies.DatasetLoaderStrategies.DatasetLoaderStrategies import *
-from Strategies.DataPreprocessorStrategies.DataPreprocessorStrategies import *
-from Strategies.TrainingModelsStrategies.TrainingModelsStrategies import *
-
-from Strategies.EvaluationStrategies.EvaluationStrategies import *
-from Strategies.PredictionStrategies.PredictionStrategies import LoopPredictionStrategy
-from Strategies.SaveStrategies.SaveStartegies import CSVSaverStrategy
+from Experiments.Strategies.DataPreprocessorStrategies.DataPreprocessorStrategies import MultiSplitPreprocessorStrategy
+from Experiments.Strategies.DatasetLoaderStrategies.DatasetLoaderStrategies import MNISTDatasetLoader
+from Experiments.Strategies.EvaluationStrategies.EvaluationStrategies import AccuracyStrategy
+from Experiments.Strategies.PredictionStrategies.PredictionStrategies import LoopPredictionStrategy
+from Experiments.Strategies.SaveStrategies.SaveStartegies import CSVSaverStrategy
+from Experiments.Strategies.TrainingModelsStrategies.TrainingModelsStrategies import KNearestNeighboursTrainingStrategy, \
+    MultinomialLogisticRegressionTrainingStrategy, SupportVectorMachineTrainingStrategy
 
 
 class GenericExperiment(BaseExperiment):
@@ -82,25 +82,25 @@ class KNNDifferentK(BaseExperiment):
                       save_strategy=None):
 
         # DEFAULT Config
-        defaultConfigForDatsetLoader_strategy = self.datasetLoader_strategy is None and datasetLoader_strategy is None
-        defaultConfigForDatsetPreprocessor_strategy = self.datasetPreprocessor_strategy is None and datasetPreprocessor_strategy is None
+        defaultConfigForDatasetLoader_strategy = self.datasetLoader_strategy is None and datasetLoader_strategy is None
+        defaultConfigForDatasetPreprocessor_strategy = self.datasetPreprocessor_strategy is None and datasetPreprocessor_strategy is None
         defaultConfigTrainModels_strategy = self.trainModels_strategy is None and trainModels_strategy is None
         defaultConfigForPrediction_strategy = self.prediction_strategy is None and prediction_strategy is None
         defaultConfigForEvaluation_strategies = self.evaluation_strategies is None and evaluation_strategies is None
-        defaultConfigForSave_startegy = self.save_strategy is None and save_strategy is None
+        defaultConfigForSave_strategy = self.save_strategy is None and save_strategy is None
 
-        if defaultConfigForDatsetLoader_strategy:
-            self.datsetLoader_strategy = MNISTDatasetLoader()
-        if defaultConfigForDatsetPreprocessor_strategy:
-            self.datsetPreprocessor_strategy = MultiSplitPreprocessorStrategy(sample_limits=self.sample_limits,
-                                                                              test_sizes=self.test_sizes)
+        if defaultConfigForDatasetLoader_strategy:
+            self.datasetLoader_strategy = MNISTDatasetLoader()
+        if defaultConfigForDatasetPreprocessor_strategy:
+            self.datasetPreprocessor_strategy = MultiSplitPreprocessorStrategy(sample_limits=self.sample_limits,
+                                                                               test_sizes=self.test_sizes)
         if defaultConfigTrainModels_strategy:
             self.trainModels_strategy = KNearestNeighboursTrainingStrategy(k_values=self.k_values)
         if defaultConfigForPrediction_strategy:
             self.prediction_strategy = LoopPredictionStrategy()
         if defaultConfigForEvaluation_strategies:
             self.evaluation_strategies = AccuracyStrategy()
-        if defaultConfigForSave_startegy:
+        if defaultConfigForSave_strategy:
             self.save_strategy = CSVSaverStrategy()
         # END DEFAULT Config
 
@@ -146,9 +146,9 @@ class MLRDifferentC(BaseExperiment):
         defaultConfigForSave_startegy = self.save_strategy is None and save_strategy is None
 
         if defaultConfigForDatsetLoader_strategy:
-            self.datsetLoader_strategy = MNISTDatasetLoader()
+            self.datasetLoader_strategy = MNISTDatasetLoader()
         if defaultConfigForDatsetPreprocessor_strategy:
-            self.datsetPreprocessor_strategy = MultiSplitPreprocessorStrategy(
+            self.datasetPreprocessor_strategy = MultiSplitPreprocessorStrategy(
                 sample_limits=self.sample_limits,
                 test_sizes=self.test_sizes)
         if defaultConfigTrainModels_strategy:
@@ -158,13 +158,13 @@ class MLRDifferentC(BaseExperiment):
         if defaultConfigForEvaluation_strategies:
             self.evaluation_strategies = AccuracyStrategy()
         if defaultConfigForSave_startegy:
-            self.save_startegy = CSVSaverStrategy()
+            self.save_strategy = CSVSaverStrategy()
         # END DEFAULT Config
 
         if datasetLoader_strategy is not None:
-            self.datsetLoader_strategy = datasetLoader_strategy
+            self.datasetLoader_strategy = datasetLoader_strategy
         if datasetPreprocessor_strategy is not None:
-            self.datsetPreprocessor_strategy = datasetPreprocessor_strategy
+            self.datasetPreprocessor_strategy = datasetPreprocessor_strategy
 
         if trainModels_strategy is not None:
             self.trainModels_strategy = trainModels_strategy
@@ -173,7 +173,7 @@ class MLRDifferentC(BaseExperiment):
         if evaluation_strategies is not None:
             self.evaluation_strategies = evaluation_strategies
         if save_strategy is not None:
-            self.save_startegy = save_strategy
+            self.save_strategy = save_strategy
 
 
 class SVCDifferentC(BaseExperiment):
@@ -203,9 +203,9 @@ class SVCDifferentC(BaseExperiment):
         defaultConfigForSave_startegy = self.save_strategy is None and save_strategy is None
 
         if defaultConfigForDatsetLoader_strategy:
-            self.datsetLoader_strategy = MNISTDatasetLoader()
+            self.datasetLoader_strategy = MNISTDatasetLoader()
         if defaultConfigForDatsetPreprocessor_strategy:
-            self.datsetPreprocessor_strategy = MultiSplitPreprocessorStrategy(
+            self.datasetPreprocessor_strategy = MultiSplitPreprocessorStrategy(
                 sample_limits=self.sample_limits,
                 test_sizes=self.test_sizes)
         if defaultConfigTrainModels_strategy:
@@ -215,13 +215,13 @@ class SVCDifferentC(BaseExperiment):
         if defaultConfigForEvaluation_strategies:
             self.evaluation_strategies = AccuracyStrategy()
         if defaultConfigForSave_startegy:
-            self.save_startegy = CSVSaverStrategy()
+            self.save_strategy = CSVSaverStrategy()
         # END DEFAULT Config
 
         if datasetLoader_strategy is not None:
-            self.datsetLoader_strategy = datasetLoader_strategy
+            self.datasetLoader_strategy = datasetLoader_strategy
         if datasetPreprocessor_strategy is not None:
-            self.datsetPreprocessor_strategy = datasetPreprocessor_strategy
+            self.datasetPreprocessor_strategy = datasetPreprocessor_strategy
         if trainModels_strategy is not None:
             self.trainModels_strategy = trainModels_strategy
         if prediction_strategy is not None:
@@ -229,4 +229,4 @@ class SVCDifferentC(BaseExperiment):
         if evaluation_strategies is not None:
             self.evaluation_strategies = evaluation_strategies
         if save_strategy is not None:
-            self.save_startegy = save_strategy
+            self.save_strategy = save_strategy
