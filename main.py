@@ -61,51 +61,12 @@ if __name__ == '__main__':
     sample_limits = [150, 200, 300, 500, 900]
     test_sizes = [0.6666, 0.5, 0.3333, 0.2, 0.1111]
 
-    # ==============================================================================
-    # Execution of the scenarios
-    # ==============================================================================
-
-    # Run all 4 scenarios using a generic experiment
-    # (equivalent to the preset experiment execution below, but using one single different class 'GenericExperiment')
-
-
-    # datasetLoader_strategy = MNISTDatasetLoader()
-    # datasetPreprocessor_strategy = MultiSplitPreprocessorStrategy(sample_limits=sample_limits,test_sizes=test_sizes)
-    # trainModels_strategy = KNearestNeighboursTrainingStrategy(k_values=k_values)
-    # prediction_strategy = LoopPredictionStrategy()
-    # evaluation_strategies = AccuracyStrategy()
-    # save_strategy = CSVSaverStrategy()
-    # genericExperiment = GenericExperiment(experimentName[0], numberOfExperiments)
-    # genericExperiment.setStrategies(datasetLoader_strategy=datasetLoader_strategy,
-    #                                 datasetPreprocessor_strategy=datasetPreprocessor_strategy,
-    #                                 trainModels_strategy=trainModels_strategy,
-    #                                 prediction_strategy=prediction_strategy,
-    #                                 evaluation_strategies=evaluation_strategies,
-    #                                 save_strategy=save_strategy
-    # )
-    # genericExperiment.run()
-    #
-    # genericExperiment.setExperimentName(experimentName[1])
-    # genericExperiment.setStrategies(datasetLoader_strategy=NoisyMNISTDatasetLoader())
-    # genericExperiment.run()
-    #
-    # genericExperiment.setExperimentName(experimentName[2])
-    # genericExperiment.setNumberOfExperiments(numberOfExperiments//10)
-    # genericExperiment.setStrategies(datasetLoader_strategy=datasetLoader_strategy,
-    #                                 trainModels_strategy=MultinomialLogisticRegressionTrainingStrategy(c_values=c_values,)
-    #                                 )
-    # genericExperiment.run()
-    #
-    # genericExperiment.setExperimentName(experimentName[3])
-    # genericExperiment.setNumberOfExperiments(numberOfExperiments)
-    # genericExperiment.setStrategies(trainModels_strategy=SupportVectorMachineTrainingStrategy(c_values=c_values,))
-    # genericExperiment.run()
 
     # ==============================================================================
     # Execution of the scenarios (preset configurations)
     # ==============================================================================
 
-    # Run the scenarios using predefined/default experiment configurations rather than the generic experiment runner
+    # Run the scenarios using predefined/default experiment configurations
 
     # Exp1 = KNNDifferentK(experimetName = experimentName[0],
     #                      numberOfExperiments = numberOfExperiments,
