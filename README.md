@@ -1,6 +1,6 @@
 # K-Nearest Neighbours (k-NN) — University Machine Learning Project
 
-An object-oriented Python framework for experimenting with **K-Nearest Neighbours (k-NN)** classification pipelines, built as a university group project for **AM6020 / AM6007** at University College Cork (UCC).
+An object-oriented Python framework for experimenting with **K-Nearest Neighbours (k-NN)** classification pipelines, built as a university group project for **AM6020** at University College Cork (UCC).
 
 Rather than keeping experiment code in a single monolithic script, the project separates model logic, pipeline stages, experiment execution, and result visualization into modular components.
 
