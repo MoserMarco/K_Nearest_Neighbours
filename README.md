@@ -1,4 +1,4 @@
-# K-Nearest Neighbours — AM6007 (Professor Review Branch)
+# K-Nearest Neighbours — AM6020 (Professor Review Branch)
 
 This branch (`professor-review`) provides a guided walkthrough of the codebase, precomputed experiment results, and generated plots used in the report so that experiments do not need to be re-run from scratch just to inspect the outputs.
 
